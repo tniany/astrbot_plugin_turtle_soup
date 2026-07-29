@@ -1,0 +1,11 @@
+name: astrbot_plugin_turtle_soup
+display_name: 基于llm的海龟汤游戏
+desc: 独立的海龟汤游戏插件，支持 OneBot 与 QQ 官方机器人，由 LLM 出题、主持和审核答案。官方QQbot支持md格式
+short_desc: 支持 OneBot 和 QQ 官方机器人的 LLM 海龟汤游戏。
+version: v1.2.1
+author: 浅月tniay
+repo: https://github.com/tniany/astrbot_plugin_turtle_soup
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - qq_official_webhook

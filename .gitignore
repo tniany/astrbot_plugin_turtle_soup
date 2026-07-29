@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+astrbot_plugin_turtle_soup.zip
+
+# Runtime state is stored outside the plugin directory by default. Keep local
+# copies out of source control if one is created here for debugging.
+turtle_soup_data.json
+*.tmp

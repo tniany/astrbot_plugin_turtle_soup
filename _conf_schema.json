@@ -1,0 +1,183 @@
+{
+  "turtle_soup": {
+    "description": "海龟汤配置",
+    "type": "object",
+    "hint": "同时支持 OneBot 和 QQ 官方机器人，由 LLM 生成题目、裁定问答并审核答案",
+    "items": {
+      "enable_turtle_soup": {
+        "description": "启用海龟汤",
+        "type": "bool",
+        "default": true
+      },
+      "enable_onebot": {
+        "description": "支持 OneBot",
+        "type": "bool",
+        "hint": "处理 aiocqhttp / OneBot v11 的海龟汤指令",
+        "default": true
+      },
+      "enable_qq_official": {
+        "description": "支持 QQ 官方机器人",
+        "type": "bool",
+        "default": true
+      },
+      "enable_qq_official_markdown": {
+        "description": "官方机器人使用 Markdown 按钮",
+        "type": "bool",
+        "hint": "关闭后 QQ 官方机器人也使用普通文本菜单",
+        "default": true
+      },
+      "default_difficulty": {
+        "description": "默认难度",
+        "type": "string",
+        "hint": "可选 easy、normal、hard 或 random",
+        "default": "normal"
+      },
+      "theme": {
+        "description": "默认题材",
+        "type": "string",
+        "hint": "例如 random、mystery、daily 或 horror，也可以填写自定义题材",
+        "default": "random"
+      },
+      "max_questions": {
+        "description": "每局最大提问数",
+        "type": "int",
+        "hint": "范围 1 到 200",
+        "default": 40
+      },
+      "max_hints": {
+        "description": "每题提示数",
+        "type": "int",
+        "hint": "范围 0 到 10，0 表示不生成提示",
+        "default": 3
+      },
+      "hint_interval_questions": {
+        "description": "提示解锁提问间隔",
+        "type": "int",
+        "hint": "每累计多少次提问解锁一条提示，0 表示立即可用",
+        "default": 3
+      },
+      "answer_threshold": {
+        "description": "答案通过阈值",
+        "type": "int",
+        "hint": "LLM 评分达到该百分比且判定正确时通关，范围 1 到 100",
+        "default": 85
+      },
+      "session_timeout_minutes": {
+        "description": "会话超时分钟数",
+        "type": "int",
+        "hint": "超过该时间未互动后自动结束本局",
+        "default": 180
+      },
+      "history_limit": {
+        "description": "每局历史记录上限",
+        "type": "int",
+        "hint": "保存最近的提问与猜测，范围 5 到 200",
+        "default": 40
+      },
+      "max_input_length": {
+        "description": "玩家输入最大长度",
+        "type": "int",
+        "hint": "单次提问或猜测的字符数，范围 20 到 2000",
+        "default": 300
+      },
+      "generation_retries": {
+        "description": "出题失败重试次数",
+        "type": "int",
+        "hint": "LLM 返回无效、重复或过度相似题目时额外重试，范围 0 到 4",
+        "default": 2
+      },
+      "generation_message": {
+        "description": "题目生成中提示",
+        "type": "string",
+        "hint": "调用 LLM 生成和自检题目前先发送给玩家，避免等待期间误以为机器人没有响应",
+        "default": "正在生成并审核海龟汤题目，请稍候……"
+      },
+      "recent_puzzle_limit": {
+        "description": "近期避重题数",
+        "type": "int",
+        "hint": "生成时参考最近多少道题避免复刻，范围 0 到 100；0 表示关闭程序避重",
+        "default": 12
+      },
+      "similarity_threshold": {
+        "description": "题目相似度上限（%）",
+        "type": "int",
+        "hint": "达到该相似度会被丢弃并重试；数值越低越严格，建议 60 到 75",
+        "default": 68
+      },
+      "enable_quality_review": {
+        "description": "启用二阶段质量审核",
+        "type": "bool",
+        "hint": "每个候选题生成后再调用一次 LLM 审核逻辑、公平性和可玩性；会增加模型调用量",
+        "default": true
+      },
+      "quality_threshold": {
+        "description": "最低质量分",
+        "type": "int",
+        "hint": "候选题综合分及关键维度不足时自动退稿重写，范围 50 到 95",
+        "default": 80
+      },
+      "reference_example_count": {
+        "description": "每次抽样参考数",
+        "type": "int",
+        "hint": "从内置 12 组跨领域质量案例中随机抽取，范围 0 到 5；建议 2 到 3",
+        "default": 3
+      },
+      "allow_natural_questions": {
+        "description": "允许自然语言互动",
+        "type": "bool",
+        "hint": "群聊 @机器人后须使用疑问句或“问：/猜：”前缀；普通指令会继续交给其他插件",
+        "default": true
+      },
+      "private_natural_input_requires_prefix": {
+        "description": "私聊自然输入要求前缀",
+        "type": "bool",
+        "hint": "开启后私聊须使用“问：内容”或“猜：内容”，避免影响其他插件和默认 LLM",
+        "default": true
+      },
+      "reveal_mode": {
+        "description": "揭晓权限",
+        "type": "string",
+        "hint": "creator 为开局者或管理员，admin 为仅管理员，anyone 为所有人",
+        "default": "creator"
+      },
+      "reveal_on_end": {
+        "description": "结束时公布汤底",
+        "type": "bool",
+        "default": true
+      },
+      "admin_ids": {
+        "description": "管理员平台 ID",
+        "type": "list",
+        "hint": "填写 OneBot QQ 号或 QQ 官方机器人 OpenID；OneBot 中 AstrBot 管理员也会自动获得权限",
+        "default": []
+      },
+      "provider_id": {
+        "description": "LLM 提供商 ID",
+        "type": "string",
+        "hint": "留空时使用当前会话的默认 LLM 提供商",
+        "default": ""
+      },
+      "generator_prompt": {
+        "description": "出题提示词",
+        "type": "text",
+        "default": "从一个现实可验证的核心机制反向设计中文海龟汤。题面应包含明确异常和至少两个可观察锚点；汤底用 3 到 5 个连续因果步骤解释异常，每个关键前提都能由玩家通过自然的是非问题确认。避免任意动机、纯巧合、冷门知识、文字游戏、真实人物、仇恨、色情和过度血腥内容。"
+      },
+      "judge_prompt": {
+        "description": "问答裁定提示词",
+        "type": "text",
+        "default": "依据标准答案裁定玩家问题，只能归类为是、否、无关或也许，不得泄露答案。"
+      },
+      "guess_prompt": {
+        "description": "答案审核提示词",
+        "type": "text",
+        "default": "依据标准答案审核玩家猜测，评估是否已经还原关键因果链。"
+      },
+      "quality_review_prompt": {
+        "description": "质量审核提示词",
+        "type": "text",
+        "hint": "用于二阶段独立退稿审核，不会展示给玩家",
+        "default": "按可实际游玩的标准审核候选海龟汤。80 分代表完整可发布，90 分代表优秀，95 分仅用于杰出作品。关键事实不必全部写在题面，但必须能由题面引出并通过自然的是非问题确认。只有因果断裂、依赖任意动机或巧合、核心前提无法追问、答案无法收敛、提示直接泄底等致命问题才退稿；轻微措辞问题可以列入 problems，但不应单独判定失败。"
+      }
+    }
+  }
+}
