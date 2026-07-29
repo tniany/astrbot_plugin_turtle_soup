@@ -54,6 +54,10 @@
 - Windows：`%APPDATA%/AstrBot/plugins/turtle_soup/turtle_soup_data.json`
 - Linux/macOS：`~/.astrbot/plugins/turtle_soup/turtle_soup_data.json`
 
+## md格式
+使用官方QQ机器人可以开启md格式消息
+更加方便且直观
+
 ## 隐私说明
 
 - 插件源码不包含密钥、账号或预置的用户数据。
