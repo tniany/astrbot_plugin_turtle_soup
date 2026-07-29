@@ -1,6 +1,6 @@
-# LLM 海龟汤
+# 基于LLM的海龟汤游戏
 
-独立的 AstrBot 海龟汤插件，支持 OneBot v11（`aiocqhttp`）和 QQ 官方机器人。
+独立的 AstrBot 海龟汤插件，支持 OneBot v11（`aiocqhttp`）和 QQ 官方机器人。支持md格式
 
 作者：浅月tniay
 
